@@ -94,10 +94,10 @@ test('missions module loading', async (t) => {
       });
 
       await t.test('replaces same-week fallback IDs when a scheduled pack is available', () => {
-        const timestamp = new Date('2026-11-18T12:00:00Z').getTime();
+        const timestamp = new Date('2026-12-01T12:00:00Z').getTime();
         ensureWeeklyChallenges(timestamp);
         state.missions.weekly = {
-          weekKey: '2026-11-16',
+          weekKey: '2026-11-30',
           activeIds: ['weekly-snake-length-22', 'weekly-pong-margin-6', 'weekly-tetris-lines-40', 'weekly-asteroids-wave-7'],
           progress: { 'weekly-snake-length-22': 9 },
           completed: ['weekly-snake-length-22'],
@@ -106,10 +106,10 @@ test('missions module loading', async (t) => {
 
         assert.equal(ensureWeeklyChallenges(timestamp), true);
         assert.deepEqual(state.missions.weekly.activeIds, [
-          'weekly-w47-reedrelay-glowseeds-20',
-          'weekly-w47-echoferry-buoys-20',
-          'weekly-w47-baseballradio-wins-1',
-          'weekly-w47-pong-winmargin-7',
+          'weekly-w49-festivalflags-courtyards-5',
+          'weekly-w49-mushroommorse-notes-25',
+          'weekly-w49-baseballradio-wins-1',
+          'weekly-w49-magnetmeadow-magnets-40',
         ]);
         assert.deepEqual(state.missions.weekly.progress, {});
       });

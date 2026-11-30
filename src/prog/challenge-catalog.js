@@ -18,6 +18,10 @@ export const DAILY_CHALLENGE_DEFS = Object.freeze([
 ]);
 
 export const WEEKLY_CHALLENGE_DEFS = Object.freeze([
+  define({ id: 'weekly-w49-festivalflags-courtyards-5', weekKey: '2026-11-30', gameSlug: 'festivalflags', metric: 'courtyards', name: 'Pennant Parade', desc: 'Decorate all 5 courtyards in Festival Flags.', target: 5, rewardCoins: 20 }),
+  define({ id: 'weekly-w49-mushroommorse-notes-25', weekKey: '2026-11-30', gameSlug: 'mushroommorse', metric: 'notes', name: 'Opal Signal', desc: 'Decode all 25 notes in Mushroom Morse.', target: 25, rewardCoins: 20 }),
+  define({ id: 'weekly-w49-baseballradio-wins-1', weekKey: '2026-11-30', gameSlug: 'baseballradio', metric: 'wins', name: 'Cedar Clincher', desc: 'Win a Bottom of the Ninth broadcast.', target: 1, rewardCoins: 20 }),
+  define({ id: 'weekly-w49-magnetmeadow-magnets-40', weekKey: '2026-11-30', gameSlug: 'magnetmeadow', metric: 'magnets', name: 'Polarity Canopy', desc: 'Balance all 40 magnets in Magnet Meadow.', target: 40, rewardCoins: 20 }),
   define({ id: 'weekly-w47-reedrelay-glowseeds-20', weekKey: '2026-11-16', gameSlug: 'reedrelay', metric: 'glowseeds', name: 'Mangrove Glow', desc: 'Gather all 20 glowseeds in Reed Relay.', target: 20, rewardCoins: 20 }),
   define({ id: 'weekly-w47-echoferry-buoys-20', weekKey: '2026-11-16', gameSlug: 'echoferry', metric: 'buoys', name: 'Quiet Sounding', desc: 'Find all 20 buoys in Echo Ferry.', target: 20, rewardCoins: 20 }),
   define({ id: 'weekly-w47-baseballradio-wins-1', weekKey: '2026-11-16', gameSlug: 'baseballradio', metric: 'wins', name: 'Velvet Victory', desc: 'Win a Bottom of the Ninth broadcast.', target: 1, rewardCoins: 20 }),

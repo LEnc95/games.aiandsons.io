@@ -33,6 +33,7 @@
 <p class="help">Tap a flag to cycle blank → A → B → C. Or select its numbered button and choose a dye.<br>Arrows select a flag · 0–3 dye · Space cycles · Enter starts or continues · V inspects<br>U undo · C clear · P pause · R restart · F fullscreen · Escape exits.<br>Three failed inspections end the festival. Undo and clear are free; no time limit.</p>
 </main><script type="module">
 import { reportGameOutcome } from '/src/core/outcomes.js';
+import { state as profileState } from '/src/core/state.js';
 import { mountGameFeedback } from '/src/feedback/embed.js';
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d');
 const levels=[
@@ -42,7 +43,9 @@ const levels=[
  {name:'Maypole Circle',points:[[450,340],[450,170],[665,255],[665,425],[450,510],[235,425],[235,255]],edges:[[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[1,2],[2,3],[3,4],[4,5],[5,6],[6,1]]},
  {name:'Grand Promenade',points:[[150,225],[350,225],[550,225],[750,225],[150,455],[350,455],[550,455],[750,455]],edges:[[0,1],[1,2],[2,3],[4,5],[5,6],[6,7],[0,4],[1,5],[2,6],[3,7],[0,5],[1,6],[2,7]]}
 ];
-const palettes=[{paper:'#fff8e8',wall:'#d9e7ec',ink:'#293d48',string:'#6d7f83',a:'#28618a',b:'#a4404a',c:'#547136',accent:'#e4a73e'}, {paper:'#fff4df',wall:'#e6e6cd',ink:'#443c43',string:'#8d7c73',a:'#75518c',b:'#a94d28',c:'#326e69',accent:'#dfaa43'}];
+const CRIMSON_BUNTING=profileState.inventory instanceof Set&&profileState.inventory.has('festivalflags-crimson-bunting');
+const palettes=[{paper:'#fff8e8',wall:'#d9e7ec',ink:'#293d48',string:'#6d7f83',a:'#28618a',b:'#a4404a',c:'#547136',accent:'#e4a73e'}, {paper:'#fff4df',wall:'#e6e6cd',ink:'#443c43',string:'#8d7c73',a:'#75518c',b:'#a94d28',c:'#326e69',accent:'#dfaa43'}, ...(CRIMSON_BUNTING?[{paper:'#fff1e8',wall:'#5a3142',ink:'#3d2531',string:'#c27b79',a:'#e8a13a',b:'#c94355',c:'#5c9d7e',accent:'#f5d46d'}]:[])];
+if(CRIMSON_BUNTING){const option=document.createElement('option');option.textContent='Crimson Bunting';$('theme').append(option);}
 let s,manual=false,last=performance.now();
 const level=()=>levels[s.level],letter=n=>['–','A','B','C'][n];
 const conflicts=()=>level().edges.filter(([a,b])=>s.colors[a]&&s.colors[a]===s.colors[b]);
