@@ -1,5 +1,9 @@
 Original prompt: Recreate pacman. The game should have multiple levels and all the features one would expect. The controls should work on Mobile and Desktop browsers.
 
+## 2026-12-07 Weekly content pack 2026-W50
+- Isolated from exact `origin/main` baseline `02499d92e1e572a780416c1aa2bc30ae61578f93`; issue #444 is authoritative. Added inventory-gated Midnight Monsoon (Rainkeeper, 48), Verdigris Workshop (Number Foundry, 64), and Lunar Ledger (Acorn Alibis, 81) palettes using the issue-declared slot tokens.
+- Added four one-time 20-coin weekly challenges: Rainkeeper raindrops 60, Number Foundry orders 5, Acorn Alibis cases 5, and Acorn Ascent acorns 25 (80 total). Updated shop, weekly smoke, and unit coverage. TODO: run visual browser proof, ordered gates, diff audit, guarded PR, merge, and production verification.
+
 ## 2026-11-30 Weekly content pack 2026-W49
 - Isolated from exact `origin/main` baseline `9aad9450947bdf2dea73dd88846650fe4cbcd809`; issue #441 is authoritative. Added Crimson Bunting (Festival Flags, 46), Opal Mycelium (Mushroom Morse, 63), and Cedar Airwave (Bottom of the Ninth, 80), all inventory-gated palettes using their declared slot tokens. Added four one-time 20-coin challenges: Festival Flags courtyards 5, Mushroom Morse notes 25, Bottom of the Ninth wins 1, and Magnet Meadow magnets 40 (80 total).
 - `npm ci` completed with one low advisory. Shop (77 tests), mission unit tests (13 tests), supplied Playwright client, and ownership-seeded visual proof pass. Visually inspected every shop preview plus before/equipped desktop states and 390px layouts; Festival Flags and Mushroom Morse pause/restart/fullscreen paths pass, palettes agree with text state, and browser errors are zero. Corrected Cedar Airwave's stylesheet precedence and Crimson Bunting's ink contrast during visual review.

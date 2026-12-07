@@ -18,6 +18,10 @@ export const DAILY_CHALLENGE_DEFS = Object.freeze([
 ]);
 
 export const WEEKLY_CHALLENGE_DEFS = Object.freeze([
+  define({ id: 'weekly-w50-rainkeeper-raindrops-60', weekKey: '2026-12-07', gameSlug: 'rainkeeper', metric: 'raindrops', name: 'Midnight Shower', desc: 'Catch all 60 raindrops in Rainkeeper.', target: 60, rewardCoins: 20 }),
+  define({ id: 'weekly-w50-numberfoundry-orders-5', weekKey: '2026-12-07', gameSlug: 'numberfoundry', metric: 'orders', name: 'Verdigris Cast', desc: 'Forge all 5 workshop orders in Number Foundry.', target: 5, rewardCoins: 20 }),
+  define({ id: 'weekly-w50-acornalibis-cases-5', weekKey: '2026-12-07', gameSlug: 'acornalibis', metric: 'cases', name: 'Lunar Evidence', desc: 'Solve all 5 cases in Acorn Alibis.', target: 5, rewardCoins: 20 }),
+  define({ id: 'weekly-w50-acornascent-acorns-25', weekKey: '2026-12-07', gameSlug: 'acornascent', metric: 'acorns', name: 'Summit Moonrise', desc: 'Gather all 25 acorns in Acorn Ascent.', target: 25, rewardCoins: 20 }),
   define({ id: 'weekly-w49-festivalflags-courtyards-5', weekKey: '2026-11-30', gameSlug: 'festivalflags', metric: 'courtyards', name: 'Pennant Parade', desc: 'Decorate all 5 courtyards in Festival Flags.', target: 5, rewardCoins: 20 }),
   define({ id: 'weekly-w49-mushroommorse-notes-25', weekKey: '2026-11-30', gameSlug: 'mushroommorse', metric: 'notes', name: 'Opal Signal', desc: 'Decode all 25 notes in Mushroom Morse.', target: 25, rewardCoins: 20 }),
   define({ id: 'weekly-w49-baseballradio-wins-1', weekKey: '2026-11-30', gameSlug: 'baseballradio', metric: 'wins', name: 'Cedar Clincher', desc: 'Win a Bottom of the Ninth broadcast.', target: 1, rewardCoins: 20 }),

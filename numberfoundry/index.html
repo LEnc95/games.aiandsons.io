@@ -40,11 +40,14 @@
 <p id="status" role="status"></p><div id="social" class="controls" aria-label="Feedback and clips"></div><p class="help">Select the FIRST ingot, then the SECOND: subtraction and division follow that order.<br>Choose +, −, × or ÷, then Combine. Division must be exact; intermediate values must be whole numbers from 0 to 999. Invalid combinations cost nothing.<br>Reach one ingot equal to the target, then Forge. Three wrong forges end the shift. Undo and reset are free; there is no time limit.<br>1–4 selects ingots · Arrows move cursor · Space selects · + / − / * / / choose operation<br>Enter combines or continues · V forges · U undo · C resets order · P pause · R restart · F fullscreen · Escape exits.</p>
 </main><script type="module">
 import { reportGameOutcome } from '/src/core/outcomes.js';
+import { state as profileState } from '/src/core/state.js';
 import { mountGameFeedback } from '/src/feedback/embed.js';
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d');
 const levels=[{numbers:[2,3,4,5],target:26},{numbers:[3,4,6,8],target:18},{numbers:[2,5,7,9],target:84},{numbers:[3,5,8,9],target:24},{numbers:[2,4,7,9],target:56}];
 const names=['First Sparks','Brass Brackets','Copper Comet','Silver Spiral','Golden Gear'];
-const palettes=[{paper:'#fff3dc',metal:'#ac5b35',ink:'#3f352d',accent:'#f2bf60',wall:'#e5d3b7'},{paper:'#f3f1ff',metal:'#536c8d',ink:'#293d5b',accent:'#c9b3e8',wall:'#d3dcea'}];
+const NUMBERFOUNDRY_VERDIGRIS_WORKSHOP=profileState.inventory instanceof Set&&profileState.inventory.has('numberfoundry-verdigris-workshop');
+const palettes=[{paper:'#fff3dc',metal:'#ac5b35',ink:'#3f352d',accent:'#f2bf60',wall:'#e5d3b7'},{paper:'#f3f1ff',metal:'#536c8d',ink:'#293d5b',accent:'#c9b3e8',wall:'#d3dcea'},...(NUMBERFOUNDRY_VERDIGRIS_WORKSHOP?[{paper:'#edf0d7',metal:'#48776d',ink:'#26423e',accent:'#d8a84b',wall:'#9dc1b1'}]:[])];
+if(NUMBERFOUNDRY_VERDIGRIS_WORKSHOP){const option=document.createElement('option');option.textContent='Verdigris workshop';$('theme').append(option);}
 const symbols={'+':'+','-':'−','*':'×','/':'÷'};
 let s,manual=false,last=performance.now();
 function metrics(){return {orders:s.solved,combinations:s.combinations,mistakes:s.mistakes};}
@@ -96,6 +99,6 @@ window.addEventListener('keydown',e=>{const launcher=e.target.closest('.cade-fee
 document.addEventListener('click',e=>{if(e.target.closest('.cade-feedback-launcher')&&s.mode==='play')pause();},true);
 window.addEventListener('blur',()=>{if(s.mode==='play')pause();});document.addEventListener('visibilitychange',()=>{if(document.hidden&&s.mode==='play')pause();});
 window.addEventListener('pagehide',e=>{if(e.persisted){if(s.mode==='play')pause();}else report('abandoned');});
-window.advanceTime=ms=>{manual=true;advance(ms);};window.render_game_to_text=()=>JSON.stringify({coordinateSystem:'900x620 origin top-left; ingots x=56+210*i y=190 size180x150; indices zero-based',mode:s.mode,order:s.level+1,name:names[s.level],target:levels[s.level].target,tiles:s.tiles,selected:s.selected,operation:s.op,cursor:s.cursor,undoDepth:s.history.length,timeMs:s.time,theme:s.theme,metrics:metrics(),message:s.message});
+window.advanceTime=ms=>{manual=true;advance(ms);};window.render_game_to_text=()=>JSON.stringify({coordinateSystem:'900x620 origin top-left; ingots x=56+210*i y=190 size180x150; indices zero-based',mode:s.mode,order:s.level+1,name:names[s.level],target:levels[s.level].target,tiles:s.tiles,selected:s.selected,operation:s.op,cursor:s.cursor,undoDepth:s.history.length,timeMs:s.time,theme:s.theme,cosmetics:{verdigrisWorkshop:NUMBERFOUNDRY_VERDIGRIS_WORKSHOP},metrics:metrics(),message:s.message});
 mountGameFeedback({gameSlug:'numberfoundry',gameName:'Number Foundry'});for(const id of ['cadeFeedbackOpenBtn','cadeClipControl']){if($(id))$('social').append($(id));}restart();function frame(now){if(!manual)advance(Math.min(50,now-last));last=now;requestAnimationFrame(frame);}requestAnimationFrame(frame);
 </script></body></html>

@@ -60,8 +60,8 @@ async function main() {
   const page = await context.newPage();
   await page.addInitScript(() => {
     const FixedDate = Date;
-    const fixedNow = new FixedDate('2026-12-01T12:00:00Z').getTime();
-    class W49Date extends FixedDate {
+    const fixedNow = new FixedDate('2026-12-08T12:00:00Z').getTime();
+    class W50Date extends FixedDate {
       constructor(...args) {
         super(...(args.length ? args : [fixedNow]));
       }
@@ -69,7 +69,7 @@ async function main() {
         return fixedNow;
       }
     }
-    window.Date = W49Date;
+    window.Date = W50Date;
   });
 
   const consoleErrors = [];
@@ -122,10 +122,10 @@ async function main() {
       }
       const update = window.maybeUnlock({
         anyPlay: true,
-        festivalflags: { courtyards: 5 },
-        mushroommorse: { notes: 25 },
-        baseballradio: { wins: 1 },
-        magnetmeadow: { magnets: 40 },
+        rainkeeper: { raindrops: 60 },
+        numberfoundry: { orders: 5 },
+        acornalibis: { cases: 5 },
+        acornascent: { acorns: 25 },
         flockfold: { gates: 25 },
         rainkeeper: { raindrops: 60 },
         signalgarden: { signals: 25 },
@@ -173,12 +173,12 @@ async function main() {
     });
 
     assert(!result.error, "Expected maybeUnlock to be available in home runtime.");
-    assert(result.weeklyRewardsNow.length === 4, "Expected all four W49 weekly challenges to reward from the synthetic progress update.");
-    assert(result.weeklyRewardsNow.reduce((sum, reward) => sum + reward.coins, 0) === 80, "Expected the W49 weekly reward total to stay within the 80-coin policy maximum.");
+    assert(result.weeklyRewardsNow.length === 4, "Expected all four W50 weekly challenges to reward from the synthetic progress update.");
+    assert(result.weeklyRewardsNow.reduce((sum, reward) => sum + reward.coins, 0) === 80, "Expected the W50 weekly reward total to stay within the 80-coin policy maximum.");
     const repeat = await page.evaluate(() => window.maybeUnlock({
-      festivalflags: { courtyards: 5 }, mushroommorse: { notes: 25 }, baseballradio: { wins: 1 }, magnetmeadow: { magnets: 40 },
+      rainkeeper: { raindrops: 60 }, numberfoundry: { orders: 5 }, acornalibis: { cases: 5 }, acornascent: { acorns: 25 },
     }));
-    assert((repeat?.missions?.weeklyRewardsNow || []).length === 0, "Expected W49 weekly challenges to reward exactly once.");
+    assert((repeat?.missions?.weeklyRewardsNow || []).length === 0, "Expected W50 weekly challenges to reward exactly once.");
 
     await page.reload({ waitUntil: "networkidle" });
     const afterState = await page.evaluate(() => {

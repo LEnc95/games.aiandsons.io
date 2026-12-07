@@ -56,6 +56,8 @@ const GAME_FILE_BY_PREFIX = {
   paperbridge: 'paperbridge/index.html',
   flockfold: 'flockfold/index.html',
   rainkeeper: 'rainkeeper/index.html',
+  numberfoundry: 'numberfoundry/index.html',
+  acornalibis: 'acornalibis/index.html',
   signalgarden: 'signalgarden/index.html',
   reedrelay: 'reedrelay/index.html',
   festivalflags: 'festivalflags/index.html',
@@ -221,6 +223,21 @@ test('2026-W49 weekly cosmetic inventory is unique and within the generated pric
     ['festivalflags-crimson-bunting', 46],
     ['mushroommorse-opal-mycelium', 63],
     ['baseballradio-cedar-airwave', 80],
+  ]);
+  const sourceById = new Map(items.map((item) => [item.id, item]));
+  assert.equal(expected.size, 3);
+  for (const [id, price] of expected) {
+    assert.equal(sourceById.get(id)?.type, 'inventory', `Expected ${id} to be a shop inventory item.`);
+    assert.equal(Number(shopHtml.match(new RegExp(`id: "${id}"[\\s\\S]*?price: (\\d+)`))?.[1]), price);
+    assert.ok(price >= 20 && price <= 90, `Expected ${id} price to stay within the weekly policy.`);
+  }
+});
+
+test('2026-W50 weekly cosmetic inventory is unique and within the generated price policy', () => {
+  const expected = new Map([
+    ['rainkeeper-midnight-monsoon', 48],
+    ['numberfoundry-verdigris-workshop', 64],
+    ['acornalibis-lunar-ledger', 81],
   ]);
   const sourceById = new Map(items.map((item) => [item.id, item]));
   assert.equal(expected.size, 3);

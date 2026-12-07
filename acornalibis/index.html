@@ -32,6 +32,7 @@
 <p class="help">A–D or ← / → select a suspect · Enter accuse / continue<br>1–4 cycle witness notes: ? → true → false · U undo note<br>P or Escape pause · R restart · F fullscreen · Escape exits fullscreen.<br>Notes are your own pencil marks; they do not change the statements. No time limit.</p>
 </main><script type="module">
 import { reportGameOutcome } from '/src/core/outcomes.js';
+import { state as profileState } from '/src/core/state.js';
 import { mountGameFeedback } from '/src/feedback/embed.js';
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d');
 const names=['Aster','Birch','Clover','Dew'];
@@ -44,7 +45,9 @@ const cases=[
  {name:'The golden clearing',truths:1,masks:[14,13,10,2]},
 ];
 function statement(mask){const included=names.filter((_,i)=>mask&(1<<i));if(included.length===1)return `${included[0]} hid the acorn.`;if(included.length===3)return `${names.find((_,i)=>!(mask&(1<<i)))} did not hide the acorn.`;return `Either ${included[0]} or ${included[1]} hid the acorn.`;}
-const palettes=[{paper:'#fffaeb',grove:'#ccd9b9',ink:'#343c32',coat:'#607c59',acorn:'#d49a34',accent:'#a65328'},{paper:'#fff1ec',grove:'#dfc7d7',ink:'#53364d',coat:'#967098',acorn:'#d7907e',accent:'#913c65'}];
+const ACORNALIBIS_LUNAR_LEDGER=profileState.inventory instanceof Set&&profileState.inventory.has('acornalibis-lunar-ledger');
+const palettes=[{paper:'#fffaeb',grove:'#ccd9b9',ink:'#343c32',coat:'#607c59',acorn:'#d49a34',accent:'#a65328'},{paper:'#fff1ec',grove:'#dfc7d7',ink:'#53364d',coat:'#967098',acorn:'#d7907e',accent:'#913c65'},...(ACORNALIBIS_LUNAR_LEDGER?[{paper:'#edf0ff',grove:'#56678a',ink:'#28344f',coat:'#7b79a8',acorn:'#e1b76b',accent:'#a85e88'}]:[])];
+if(ACORNALIBIS_LUNAR_LEDGER){const option=document.createElement('option');option.textContent='Lunar ledger';$('theme').append(option);}
 let s,manual=false,last=performance.now();
 const current=()=>cases[s.level],countFor=i=>current().masks.filter(m=>m&(1<<i)).length;
 const metrics=()=>({cases:s.solved,accusations:s.accusations,mistakes:s.mistakes});
@@ -77,6 +80,6 @@ canvas.onpointerdown=e=>{focus();const r=canvas.getBoundingClientRect(),x=(e.cli
 window.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,textarea,select,a,button,[contenteditable],[role="dialog"]'))return;const k=e.key.toLowerCase();if(['arrowleft','arrowright','enter',' ','p','r','f','u','escape','a','b','c','d','1','2','3','4'].includes(k))e.preventDefault();if(e.repeat)return;if(k==='escape'){if(document.fullscreenElement)fullscreen();else pause();return;}if(k==='p')pause();if(k==='r')restart();if(k==='f')fullscreen();if(k==='u')undo();if(k==='enter'||k===' '){if(s.mode==='play')accuse();else if(s.mode!=='paused')start();}if(s.mode==='play'){if(k==='arrowleft')select(Math.max(0,s.selected-1));if(k==='arrowright')select(Math.min(3,s.selected+1));if(/^[a-d]$/.test(k))select(k.charCodeAt(0)-97);if(/^[1-4]$/.test(k))note(Number(k)-1);}});
 document.addEventListener('click',e=>{if(e.target.closest('.cade-feedback-launcher')&&s.mode==='play')pause();},true);
 window.addEventListener('blur',()=>{if(s.mode==='play')pause();});document.addEventListener('visibilitychange',()=>{if(document.hidden&&s.mode==='play')pause();});window.addEventListener('pagehide',e=>{if(e.persisted){if(s.mode==='play')pause();}else report('abandoned');});
-window.advanceTime=ms=>{manual=true;advance(ms);};window.render_game_to_text=()=>JSON.stringify({coordinateSystem:'840x350, origin top-left, x right/y down; suspects 0..3 at x=120+200*i, selectable y=90..267',mode:s.mode,level:s.level,caseName:current().name,requiredTruths:current().truths,selected:s.selected,suspects:names,statements:current().masks.map(statement),notes:s.notes.map(n=>['?','true','false'][n]),undoDepth:s.history.length,timeMs:s.time,theme:s.theme,metrics:metrics(),status:s.message});
+window.advanceTime=ms=>{manual=true;advance(ms);};window.render_game_to_text=()=>JSON.stringify({coordinateSystem:'840x350, origin top-left, x right/y down; suspects 0..3 at x=120+200*i, selectable y=90..267',mode:s.mode,level:s.level,caseName:current().name,requiredTruths:current().truths,selected:s.selected,suspects:names,statements:current().masks.map(statement),notes:s.notes.map(n=>['?','true','false'][n]),undoDepth:s.history.length,timeMs:s.time,theme:s.theme,cosmetics:{lunarLedger:ACORNALIBIS_LUNAR_LEDGER},metrics:metrics(),status:s.message});
 mountGameFeedback({gameSlug:'acornalibis',gameName:'Acorn Alibis'});for(const id of ['cadeFeedbackOpenBtn','cadeClipControl'])if($(id))$('social').append($(id));restart();function frame(now){if(!manual)advance(Math.max(0,now-last));last=now;requestAnimationFrame(frame);}requestAnimationFrame(frame);
 </script></body></html>
