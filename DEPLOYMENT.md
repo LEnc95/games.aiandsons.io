@@ -101,6 +101,58 @@ Notable groups:
   [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) for the synchronized file set,
   validation, and policy gate.
 
+## Production maintenance verification
+
+The post-Main-QA production check is intentionally narrower than the launch
+readiness smoke tests. It verifies that the latest `main` deployment is live,
+fresh, and able to initialize account sessions:
+
+- `.github/workflows/production-maintenance-verify.yml` runs after successful
+  Main QA and can also be started with workflow dispatch.
+- The workflow calls `node scripts/qa/production-maintenance-smoke.mjs --base-url
+  https://games.aiandsons.io` immediately, then retries after 5 minutes and 15
+  minutes before reporting a persistent failure. This gives Vercel deployment
+  propagation time without hiding a stale production build.
+- The smoke script requests `/`, `/shop.html`, `/changelog`, `/CHANGELOG.md`,
+  `/TECHNICAL_CHANGELOG.md`, `/version.json`, `/sitemap.xml`, the newest
+  registered game route, `/api/auth/firebase-config`, and `/api/auth/session`
+  with `cache: no-store`.
+- Freshness checks assert that the sitemap contains the newest game URL and the
+  public changelog mentions the newest game name.
+- Auth checks require JSON readiness from both auth routes, enabled Firebase web
+  config with a project id, an initialized anonymous session, and a
+  `cade_session` `Set-Cookie` header from `/api/auth/session`.
+- The script deliberately returns route/status summaries only. Do not log
+  Firebase config values, user ids, session cookies, or Set-Cookie headers while
+  debugging this workflow.
+
+Run the same check manually with:
+
+```bash
+npm run test:production-maintenance
+```
+
+For staging or preview domains, call the script directly with a different base
+URL. The newest game expectation still comes from `src/meta/games.js`, so use a
+deployment built from the same commit you are testing:
+
+```bash
+node scripts/qa/production-maintenance-smoke.mjs --base-url https://<preview-host>
+```
+
+If the check fails:
+
+1. Compare the failing route/status with the Vercel deployment for the commit
+   that just passed Main QA.
+2. For sitemap or changelog freshness, confirm the release commit includes
+   generated `sitemap.xml`, `CHANGELOG.md`, and `src/meta/games.js` updates for
+   the newest game.
+3. For auth readiness, confirm the Firebase client config, Firebase Admin
+   credentials, and `APP_SESSION_SECRET` environment variables are present in
+   the production Vercel project.
+4. Re-run the workflow after the production deployment is healthy; do not edit
+   source files just to satisfy a stale CDN or propagation failure.
+
 ## Local smoke test
 
 Serve the repository root statically:

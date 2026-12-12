@@ -95,6 +95,7 @@ Integration and QA:
 - `npm run test:qa`
 - `npm run test:classroom-smoke`
 - `npm run test:launch-readiness-smoke`
+- `npm run test:production-maintenance`
 - `npm run test:policy-gate`
 
 Raw smoke commands (requires pre-started server at `http://127.0.0.1:4173`):
@@ -137,6 +138,7 @@ Data/audit ops:
 - `.github/workflows/nightly-launch-readiness.yml`
 - `.github/workflows/daily-feedback-provisioning.yml`
 - `.github/workflows/nightly-billing-reconcile.yml`
+- `.github/workflows/production-maintenance-verify.yml`
 - `.github/workflows/policy-release-gate.yml`
 
 Slack notifications:
