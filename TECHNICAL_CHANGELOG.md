@@ -2,6 +2,18 @@
 
 This feed records automation, validation, deployment, schema, and operational changes. Player-facing highlights remain in `CHANGELOG.md`.
 
+## 1.23.0 — 2026-12-13
+
+- Release week: 2026-W50
+- Automated maintenance validation required before merge.
+- Production verification retries at 0, 5, and 20 minutes.
+
+### Included commits
+
+- f37baff Add 2026-W50 weekly content pack (#445)
+- 02499d9 Add 2026-W49 weekly content pack (#442)
+- 9aad945 Prepare weekly release 1.22.0 (#438)
+
 ## 1.22.0 — 2026-11-22
 
 - Release week: 2026-W47

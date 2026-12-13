@@ -4,6 +4,7 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+## [1.23.0] - 2026-12-13
 - Added the 2026-W50 content pack with Midnight Monsoon Rainkeeper, Verdigris Workshop Number Foundry, and Lunar Ledger Acorn Alibis cosmetics plus four bounded weekly challenges.
 
 ## [1.22.0] - 2026-11-22
