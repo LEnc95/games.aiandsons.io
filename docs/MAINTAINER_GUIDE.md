@@ -328,6 +328,22 @@ Source of truth:
   a scheduled 4-item pack for the current local week before falling back to the
   deterministic rotation.
 
+Runtime contract:
+
+- Weekly dates are local-Monday keys (`YYYY-MM-DD`). `src/prog/missions.js`
+  derives the key from the browser's local date, so tests use midday timestamps
+  such as `2026-12-08T12:00:00Z` to avoid timezone-boundary ambiguity.
+- A scheduled weekly pack activates only when exactly
+  `CHALLENGE_POLICY.weeklyActiveCount` entries share the current `weekKey`. A
+  partial scheduled pack is ignored and the deterministic fallback rotation is
+  used instead.
+- If a player already has same-week fallback IDs and the exact scheduled pack
+  later becomes available, `ensureWeeklyChallenges()` replaces the fallback IDs
+  and clears weekly progress, completions, and rewards.
+- `define()` in `src/prog/challenge-catalog.js` reads progress from
+  `payload[gameSlug][metric]`. Keep each challenge metric name identical to the
+  bounded outcome metric the game reports through `reportGameOutcome()`.
+
 Implementation checklist:
 
 1. Generate or inspect the brief with `npm run automation:weekly-brief`.
@@ -339,6 +355,17 @@ Implementation checklist:
    `weekKey`, bounded metrics from the game content contracts, and rewards that
    sum to no more than 80 coins.
 5. Update `CHANGELOG.md` and `progress.md` with the pack contents and validation.
+6. Rotate the weekly fixtures together:
+   - Add a dated price assertion to `tests/shop-items.integration.test.mjs` for
+     all three inventory IDs, and add any new game prefixes to
+     `GAME_FILE_BY_PREFIX`.
+   - Add or refresh the latest scheduled-pack unit case in
+     `tests/unit/prog/missions.test.mjs`, including the exact four active IDs,
+     a synthetic `recordMissionProgress()` payload, the 80-coin total, and the
+     reward-once assertion.
+   - Update `scripts/qa/weekly-challenges-smoke.mjs` to freeze `Date` during
+     the new week and to submit the current four challenge payload entries
+     through `window.maybeUnlock()`.
 
 Constraints:
 
