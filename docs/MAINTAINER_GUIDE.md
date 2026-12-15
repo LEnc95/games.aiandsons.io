@@ -358,6 +358,34 @@ Validation:
 - Browser smoke: start `python -m http.server 4173`, then run
   `npm run test:weekly-smoke:raw`
 
+Rotating fixture maintenance:
+
+- In `tests/unit/prog/missions.test.mjs`, set fixed timestamps to a date inside
+  the target local-Monday week and update the scheduled-pack IDs in both the
+  fallback-replacement assertion and the reward-once assertion. This exercises
+  the branch in `ensureWeeklyChallenges()` that replaces same-week fallback IDs
+  only when exactly four scheduled definitions match the current `weekKey`.
+- Build unit-test and smoke-test progress payloads as
+  `{ [gameSlug]: { [metric]: target } }`, using the exact `gameSlug`, `metric`,
+  and `target` values from `src/prog/challenge-catalog.js`. A mismatched metric
+  can leave the challenge visible but never complete or reward.
+- In `scripts/qa/weekly-challenges-smoke.mjs`, rotate the `Date` shim, current
+  weekly payload, and assertion labels together. The raw smoke writes
+  `output/web-game/weekly-challenges-e2e/summary.json` plus the home screenshot,
+  so keep those artifacts focused on the current scheduled pack.
+- In `tests/shop-items.integration.test.mjs`, add the current weekly inventory
+  IDs and generated prices, and extend `GAME_FILE_BY_PREFIX` when a pack uses a
+  game prefix that is not already covered.
+
+Common pitfalls:
+
+- A wrong `weekKey`, stale fixed date, or fewer/more than four scheduled
+  challenge definitions sends players to the deterministic fallback rotation
+  instead of the intended weekly pack.
+- Weekly rewards should still sum to `CHALLENGE_POLICY.maxWeeklyRewardCoins`
+  (currently 80 coins) and reward exactly once after repeated
+  `recordMissionProgress()` calls.
+
 
 ### Weekly release automation runbook
 
