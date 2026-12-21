@@ -60,6 +60,7 @@ The [command reference](AGENTS.md) lists focused suites, raw smoke commands, and
 | **Classroom tools** | [teacher](teacher) · [teacher-onboarding.html](teacher-onboarding.html) |
 | **Serverless APIs** | [api](api) — auth, feedback, billing, discovery, social, and aggregate telemetry |
 | **Multiplayer servers** | [v2-server](v2-server) · [clubpenguin-world](clubpenguin-world) |
+| **Companion-app pages** | [logic-puzzles](logic-puzzles) — static support and privacy pages for AI and Sons Logic Puzzles |
 | **Validation and automation** | [tests](tests) · [scripts](scripts) · [GitHub workflows](.github/workflows) |
 
 The browser site uses HTML, CSS, and JavaScript modules. Vercel serves the static site and serverless APIs; Firebase supports authentication, Firestore, and Storage; Stripe supports optional billing. Multiplayer services run separately from the static deployment.
@@ -74,6 +75,7 @@ Start with [AGENTS.md](AGENTS.md) for repository commands and the [maintainer gu
 | [Deployment](DEPLOYMENT.md) | Static hosting, sitemap generation, routing, cache headers, and environment setup |
 | [Party Mode](v2-server/README.md#party-mode-engineering-runbook) | Rooms, roles, reconnects, activity rotation, and recovery |
 | [Multiplayer deployment](v2-server/DEPLOY.md) | Separate services, single-instance coordination, and rollout checks |
+| [Companion-app pages](docs/MAINTAINER_GUIDE.md#public-support-and-privacy-pages) | Store-review support/privacy pages, privacy-claim checks, and static output validation |
 | [Release checklist](RELEASE_CHECKLIST.md) | Versioning and release validation |
 | [Public changelog](CHANGELOG.md) · [Technical changelog](TECHNICAL_CHANGELOG.md) | Player-facing changes and engineering history |
 
