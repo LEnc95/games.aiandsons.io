@@ -30,7 +30,7 @@
 <div id="readout"></div><div id="status" role="status" aria-live="polite"></div>
 <p class="help">Cross every lane once, then finish at the gold postbox. Revisit islands, never reuse a lane.<br>Lane crossings are not stops unless marked by a lettered island.<br>Tap an adjacent island or its destination button. Keys 1–8 choose island A–H.<br>← / → select a destination · Enter / Space cross · U undo · P pause · R restart · F fullscreen.<br>Getting stranded or finishing at the wrong island costs a tangle. Three tangles end the trip.<br>Retry map clears your route without a penalty. No time limit.</p>
 </main><script type="module">
-import { addCoins } from '/src/core/state.js';
+import { addCoins, state as profileState } from '/src/core/state.js';
 import { reportGameOutcome } from '/src/core/outcomes.js';
 import { mountGameFeedback } from '/src/feedback/embed.js';
 const canvas=document.querySelector('#game'),ctx=canvas.getContext('2d');
@@ -42,7 +42,9 @@ const maps=[
  {name:'The long postcard',points:[[130,200],[300,130],[510,145],[670,260],[580,430],[350,460],[145,390],[390,290]],route:[0,1,2,3,4,5,6,0,7,2,5,7,4]},
  {name:'Harbor finale',points:[[170,180],[390,120],[620,190],[650,390],[410,465],[160,410],[310,300],[90,300]],route:[6,0,1,2,6,3,4,5,6,1,4,6,7]},
 ].map(m=>({...m,start:m.route[0],end:m.route.at(-1),edges:m.route.slice(1).map((v,i)=>[m.route[i],v])}));
-const palettes=[{name:'Lagoon letter',water:'#c9e5df',island:'#fff4d8',lane:'#497e82',post:'#c57b36'},{name:'Rose postcard',water:'#ecd9df',island:'#fff2df',lane:'#8d617c',post:'#a55a44'},{name:'Blue airmail',water:'#d4e3f0',island:'#fff8e6',lane:'#4a739d',post:'#bd7533'}];
+const POSTPATH_HARBOR_AURORA=profileState.inventory instanceof Set&&profileState.inventory.has('postpath-harbor-aurora');
+const palettes=[{name:'Lagoon letter',water:'#c9e5df',island:'#fff4d8',lane:'#497e82',post:'#c57b36'},{name:'Rose postcard',water:'#ecd9df',island:'#fff2df',lane:'#8d617c',post:'#a55a44'},{name:'Blue airmail',water:'#d4e3f0',island:'#fff8e6',lane:'#4a739d',post:'#bd7533'},...(POSTPATH_HARBOR_AURORA?[{name:'Harbor aurora',water:'#182d4a',island:'#d9f1ee',lane:'#6cc7c4',post:'#f0bd62'}]:[])];
+if(POSTPATH_HARBOR_AURORA){const option=document.createElement('option');option.textContent='Harbor aurora';document.querySelector('#theme').append(option);}
 const s={mode:'menu',level:0,at:0,path:[],used:[],maps:0,delivered:0,tangles:0,elapsed:0,theme:0,selected:0,started:false,reported:false,message:'One letter. A whole harbor of possibilities.'};
 let manual=false,last=performance.now(),destinationKey='';
 const map=()=>maps[s.level],pal=()=>palettes[s.theme],label=i=>String.fromCharCode(65+i);

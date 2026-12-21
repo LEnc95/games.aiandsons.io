@@ -18,6 +18,10 @@ export const DAILY_CHALLENGE_DEFS = Object.freeze([
 ]);
 
 export const WEEKLY_CHALLENGE_DEFS = Object.freeze([
+  define({ id: 'weekly-w52-postpath-maps-5', weekKey: '2026-12-21', gameSlug: 'postpath', metric: 'maps', name: 'Aurora Postie', desc: 'Deliver all 5 maps in Post Path.', target: 5, rewardCoins: 20 }),
+  define({ id: 'weekly-w52-shadowbloom-blooms-40', weekKey: '2026-12-21', gameSlug: 'shadowbloom', metric: 'blooms', name: 'Orchid Eclipse', desc: 'Wake all 40 blooms in Shadow Bloom.', target: 40, rewardCoins: 20 }),
+  define({ id: 'weekly-w52-sumshade-tiles-100', weekKey: '2026-12-21', gameSlug: 'sumshade', metric: 'tiles', name: 'Cobalt Tally', desc: 'Shade all 100 tiles in Sumshade.', target: 100, rewardCoins: 20 }),
+  define({ id: 'weekly-w52-dewdropdrift-motes-14', weekKey: '2026-12-21', gameSlug: 'dewdropdrift', metric: 'motes', name: 'Winter Motes', desc: 'Collect all 14 motes in Dewdrop Drift.', target: 14, rewardCoins: 20 }),
   define({ id: 'weekly-w50-rainkeeper-raindrops-60', weekKey: '2026-12-07', gameSlug: 'rainkeeper', metric: 'raindrops', name: 'Midnight Shower', desc: 'Catch all 60 raindrops in Rainkeeper.', target: 60, rewardCoins: 20 }),
   define({ id: 'weekly-w50-numberfoundry-orders-5', weekKey: '2026-12-07', gameSlug: 'numberfoundry', metric: 'orders', name: 'Verdigris Cast', desc: 'Forge all 5 workshop orders in Number Foundry.', target: 5, rewardCoins: 20 }),
   define({ id: 'weekly-w50-acornalibis-cases-5', weekKey: '2026-12-07', gameSlug: 'acornalibis', metric: 'cases', name: 'Lunar Evidence', desc: 'Solve all 5 cases in Acorn Alibis.', target: 5, rewardCoins: 20 }),
