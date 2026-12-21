@@ -11,6 +11,7 @@ Operational details below are checked against repository configuration. Run comm
 | Set up locally | [Quick start](#quick-start) · [Core commands](#core-commands) |
 | Configure backend services | [Firebase](#firebase-backend-configuration) · [Account sessions](#account-sessions-and-google-sign-in) · [Stripe billing](#stripe-billing-optional) |
 | Understand outcome reporting | [Engagement contracts and telemetry](#engagement-contracts-and-outcome-telemetry) |
+| Maintain companion-app pages | [Public support and privacy pages](#public-support-and-privacy-pages) |
 | Triage player feedback | [Feedback and Linear](#feedback-and-linear-workflow) |
 | Maintain releases | [Daily-game checklist](#daily-game-ship-checklist) · [Release train](#self-maintaining-release-train) |
 | Prepare weekly work | [Content packs](#weekly-content-pack-runbook) · [Release automation](#weekly-release-automation-runbook) |
@@ -125,6 +126,51 @@ Data/audit ops:
 - `npm run feedback:sync-linear`
 - `npm run feedback:sync-linear:files`
 - `npm run feedback:provision-linear`
+
+## Public support and privacy pages
+
+Intent: keep public support and privacy URLs stable for companion products that
+need store-review or customer-support links without adding a new deployment.
+
+Current static surfaces:
+
+- `logic-puzzles/support.html` documents AI and Sons Logic Puzzles gameplay
+  support, offline play, local score storage, and the support email workflow.
+- `logic-puzzles/privacy.html` documents the Logic Puzzles app's privacy
+  posture: offline play, no accounts, no ads, no analytics, no tracking, local
+  progress/settings storage, and the TestFlight exception handled by Apple.
+
+Deployment contract:
+
+- These are ordinary static HTML files under a public directory, so
+  `scripts/build-vercel.mjs` copies them into `dist/logic-puzzles/` with the
+  rest of the browser files. Do not add an API route or a `vercel.json` rewrite
+  unless a new URL alias is intentionally required.
+- The broad Vercel static header rule applies the site CSP and one-hour public
+  cache policy. Use explicit cache headers only if the page becomes a runtime
+  shell that must revalidate immediately.
+- Keep the pages self-contained. The current pages have inline CSS and no
+  scripts, network calls, account state, analytics, or third-party embeds.
+
+Before changing privacy or support claims:
+
+1. Verify the app behavior being described, especially whether it still works
+   offline and whether scores, puzzle progress, settings, support email, or beta
+   crash feedback leave the device.
+2. If data practices change, update `logic-puzzles/privacy.html` and the
+   relevant store listing before release. Do not copy arcade account, billing,
+   feedback, or telemetry language into the companion-app policy unless the app
+   actually uses those systems.
+3. Keep contact links as `mailto:` URLs and ask users to crop personal
+   information out of screenshots before sending support attachments.
+
+Focused validation:
+
+```bash
+node scripts/build-vercel.mjs
+test -f dist/logic-puzzles/support.html
+test -f dist/logic-puzzles/privacy.html
+```
 
 ## CI workflows
 
