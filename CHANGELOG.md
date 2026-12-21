@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+- Added the 2026-W52 content pack with Harbor Aurora Post Path, Eclipse Orchid Shadow Bloom, and Cobalt Ledger Sumshade cosmetics plus four bounded weekly challenges.
+
 ## [1.23.0] - 2026-12-13
 - Added the 2026-W50 content pack with Midnight Monsoon Rainkeeper, Verdigris Workshop Number Foundry, and Lunar Ledger Acorn Alibis cosmetics plus four bounded weekly challenges.
 

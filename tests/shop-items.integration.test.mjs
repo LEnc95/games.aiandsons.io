@@ -62,6 +62,9 @@ const GAME_FILE_BY_PREFIX = {
   reedrelay: 'reedrelay/index.html',
   festivalflags: 'festivalflags/index.html',
   mushroommorse: 'mushroommorse/index.html',
+  postpath: 'postpath/index.html',
+  shadowbloom: 'shadowbloom/index.html',
+  sumshade: 'sumshade/index.html',
 };
 
 function extractItems(shopHtml) {
@@ -238,6 +241,21 @@ test('2026-W50 weekly cosmetic inventory is unique and within the generated pric
     ['rainkeeper-midnight-monsoon', 48],
     ['numberfoundry-verdigris-workshop', 64],
     ['acornalibis-lunar-ledger', 81],
+  ]);
+  const sourceById = new Map(items.map((item) => [item.id, item]));
+  assert.equal(expected.size, 3);
+  for (const [id, price] of expected) {
+    assert.equal(sourceById.get(id)?.type, 'inventory', `Expected ${id} to be a shop inventory item.`);
+    assert.equal(Number(shopHtml.match(new RegExp(`id: "${id}"[\\s\\S]*?price: (\\d+)`))?.[1]), price);
+    assert.ok(price >= 20 && price <= 90, `Expected ${id} price to stay within the weekly policy.`);
+  }
+});
+
+test('2026-W52 weekly cosmetic inventory is unique and within the generated price policy', () => {
+  const expected = new Map([
+    ['postpath-harbor-aurora', 46],
+    ['shadowbloom-eclipse-orchid', 63],
+    ['sumshade-cobalt-ledger', 80],
   ]);
   const sourceById = new Map(items.map((item) => [item.id, item]));
   assert.equal(expected.size, 3);
