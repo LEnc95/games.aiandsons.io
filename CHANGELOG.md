@@ -4,6 +4,7 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+## [1.24.0] - 2026-12-27
 - Added the 2026-W52 content pack with Harbor Aurora Post Path, Eclipse Orchid Shadow Bloom, and Cobalt Ledger Sumshade cosmetics plus four bounded weekly challenges.
 
 ## [1.23.0] - 2026-12-13
