@@ -2,6 +2,18 @@
 
 This feed records automation, validation, deployment, schema, and operational changes. Player-facing highlights remain in `CHANGELOG.md`.
 
+## 1.24.0 — 2026-12-27
+
+- Release week: 2026-W52
+- Automated maintenance validation required before merge.
+- Production verification retries at 0, 5, and 20 minutes.
+
+### Included commits
+
+- f629d7e Add 2026-W52 weekly content pack (#451)
+- 842fbef Add support and privacy pages for AI and Sons Logic Puzzles
+- 324cf57 Prepare weekly release 1.23.0 (#447)
+
 ## 1.23.0 — 2026-12-13
 
 - Release week: 2026-W50
