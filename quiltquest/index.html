@@ -22,7 +22,7 @@
     canvas:focus-visible{box-shadow:inset 0 0 0 4px #ffe09b}
     .stage:fullscreen{display:grid;place-items:center;background:#10091a}
     .stage:fullscreen canvas{width:min(100vw,calc(100vh * 45 / 31));height:auto}
-    .controls{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+    .controls{position:relative;z-index:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
     button{border:2px solid #79558a;border-radius:13px;background:#412b55;color:#fff7ee;font:800 clamp(.61rem,1.45vw,.84rem)/1.1 inherit;padding:9px 4px;min-height:43px;cursor:pointer;box-shadow:0 3px 0 #10091a;touch-action:none}
     button:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 4px 0 #10091a}
     button:active:not(:disabled),button.active{transform:translateY(2px);box-shadow:0 1px 0 #10091a;background:#efad5e;color:#2a1733;border-color:#ffe2aa}
@@ -119,11 +119,13 @@ const LEVELS=Object.freeze([
     Object.freeze({name:'Cherry',shape:rect(3,2),solution:[0,0,0]}),Object.freeze({name:'Amber',shape:rect(3,2),solution:[3,0,0]}),Object.freeze({name:'Emerald',shape:rect(2,4),solution:[0,2,0]}),Object.freeze({name:'Cobalt',shape:rect(2,4),solution:[2,2,0]}),Object.freeze({name:'Mulberry',shape:rect(2,4),solution:[4,2,0]}),Object.freeze({name:'Silver',shape:rect(1,6),solution:[6,0,0]})])})
 ]);
 const COBALT_KEEPSAKE=profileState.inventory instanceof Set&&profileState.inventory.has('quiltquest-cobalt-keepsake');
+const WINTER_WEAVE=profileState.inventory instanceof Set&&profileState.inventory.has('quiltquest-winter-weave');
 const THEMES=Object.freeze([
   Object.freeze({name:'Harvest Hall',background:'#2b1d3a',cloth:'#f5ddbd',cloth2:'#d9b88b',grid:'#8e674e',stitch:'#fff3d7',ink:'#28162d',hud:'#fff7ea',accent:'#f1ad5c',patches:Object.freeze(['#d95367','#efa83c','#4ca778','#4f83c3','#8b61b5','#d9d2c3'])}),
   Object.freeze({name:'Midnight Market',background:'#12283b',cloth:'#d8e7e2',cloth2:'#9dbdb7',grid:'#477177',stitch:'#f7fff7',ink:'#122f35',hud:'#effffc',accent:'#6bd4c4',patches:Object.freeze(['#ef657a','#ffc857','#54b884','#579bd6','#a97adb','#dfe9e4'])}),
   Object.freeze({name:'Berry Parlor',background:'#40213f',cloth:'#f1d8e0',cloth2:'#c99dac',grid:'#84546a',stitch:'#fff7f5',ink:'#3e2034',hud:'#fff4f8',accent:'#f28eae',patches:Object.freeze(['#c84964','#efaa4e','#62a56f','#4f7db0','#8f61a7','#ead7cf'])}),
-  ...(COBALT_KEEPSAKE?[Object.freeze({name:'Cobalt Keepsake',background:'#18294a',cloth:'#d7e5ed',cloth2:'#8caec4',grid:'#416d8c',stitch:'#f8f4d8',ink:'#16324a',hud:'#f4fbff',accent:'#f0ba61',patches:Object.freeze(['#cf5d72','#e9aa4e','#5a9d85','#4d83bd','#7966aa','#d9d5c6'])})]:[])
+  ...(COBALT_KEEPSAKE?[Object.freeze({name:'Cobalt Keepsake',background:'#18294a',cloth:'#d7e5ed',cloth2:'#8caec4',grid:'#416d8c',stitch:'#f8f4d8',ink:'#16324a',hud:'#f4fbff',accent:'#f0ba61',patches:Object.freeze(['#cf5d72','#e9aa4e','#5a9d85','#4d83bd','#7966aa','#d9d5c6'])})]:[]),
+  ...(WINTER_WEAVE?[Object.freeze({name:'Winter Weave',background:'#183047',cloth:'#dcecf0',cloth2:'#9ec3cc',grid:'#4c7b8a',stitch:'#fff8de',ink:'#17313e',hud:'#f5fcfa',accent:'#e4ad62',patches:Object.freeze(['#bd6678','#e2a04f','#64a68b','#5688b8','#8170ae','#d8e3e0'])})]:[])
 ]);
 const game={mode:'menu',resumeMode:'playing',levelIndex:0,pieces:[],selected:0,history:[],checksRemaining:MAX_CHECKS,elapsedMs:0,patches:0,panels:0,placements:0,themeIndex:0,status:'Choose a patch, fit it onto the quilt, and cover every square.',lastAction:{type:'ready'},shakeMs:0,started:false,reported:false,rewarded:false};
 let lastFrame=performance.now(),manualUntil=0;
@@ -233,7 +235,7 @@ window.addEventListener('keydown',event=>{
 document.addEventListener('fullscreenchange',()=>{game.lastAction={type:'fullscreen',active:Boolean(document.fullscreenElement)};render()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&game.mode==='playing')togglePause()});
 window.advanceTime=ms=>{const amount=Math.max(0,Number(ms)||0);manualUntil=performance.now()+300;lastFrame=performance.now();update(amount);render()};
-window.render_game_to_text=()=>JSON.stringify({coordinateSystem:'quilt cells use origin (0,0) at top-left; x increases right and y increases down',mode:game.mode,panel:{index:game.levelIndex+1,total:LEVELS.length,name:level().name,width:level().w,height:level().h},selectedPiece:game.selected,pieces:game.pieces.map(piece=>({id:piece.id,name:level().pieces[piece.id].name,x:piece.x,y:piece.y,rotation:piece.rot,placed:piece.placed,cells:cellsFor(piece)})),placed:placedCount(),coveredCells:coverage(),totalCells:level().w*level().h,checksRemaining:game.checksRemaining,elapsedMs:Math.round(game.elapsedMs),theme:theme().name,status:game.status,lastAction:game.lastAction,metrics:currentMetrics()});
+window.render_game_to_text=()=>JSON.stringify({coordinateSystem:'quilt cells use origin (0,0) at top-left; x increases right and y increases down',mode:game.mode,panel:{index:game.levelIndex+1,total:LEVELS.length,name:level().name,width:level().w,height:level().h},selectedPiece:game.selected,pieces:game.pieces.map(piece=>({id:piece.id,name:level().pieces[piece.id].name,x:piece.x,y:piece.y,rotation:piece.rot,placed:piece.placed,cells:cellsFor(piece)})),placed:placedCount(),coveredCells:coverage(),totalCells:level().w*level().h,checksRemaining:game.checksRemaining,elapsedMs:Math.round(game.elapsedMs),theme:theme().name,cosmetics:{cobaltKeepsake:COBALT_KEEPSAKE,winterWeave:WINTER_WEAVE},status:game.status,lastAction:game.lastAction,metrics:currentMetrics()});
 window.__QUILT_QUEST_GAME__={
   snapshot:()=>JSON.parse(window.render_game_to_text()),start:()=>startOrContinue(),reset:()=>resetCampaign('menu'),loadPanel:index=>loadPanel(index,'playing'),select:index=>{game.selected=clamp(index,0,game.pieces.length-1);syncUi();render()},move:(dx,dy)=>movePiece(dx,dy,'qa'),rotate:()=>rotatePiece('qa'),toggle:()=>togglePlace('qa'),check:()=>checkPanel(),pause:()=>togglePause(),theme:()=>cycleTheme(),fail:()=>failCheck(),solvePanel:()=>{for(const piece of game.pieces){const pose=solutionPose(piece.id);piece.x=pose.x;piece.y=pose.y;piece.rot=pose.rot;if(!piece.placed)game.placements++;piece.placed=true}game.lastAction={type:'qa-solution'};syncUi();render()},levels:LEVELS
 };
