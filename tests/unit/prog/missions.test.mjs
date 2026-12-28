@@ -226,6 +226,47 @@ test('missions module loading', async (t) => {
       }
     });
 
+    await t.test('W53 scheduled challenges stay bounded and reward exactly once', () => {
+      const timestamp = new Date('2026-12-28T12:00:00Z').getTime();
+      const originalCoins = state.coins;
+      const originalBadges = state.badges;
+      try {
+        state.coins = 0;
+        state.badges = new Set();
+        ensureDailyMissions(timestamp);
+        ensureWeeklyChallenges(timestamp);
+        state.missions.weekly.activeIds = [
+          'weekly-w53-quiltquest-patches-25',
+          'weekly-w53-harborharmony-beacons-45',
+          'weekly-w53-flockfold-gates-25',
+          'weekly-w53-aquariumlogic-boards-5',
+        ];
+        state.missions.weekly.progress = {};
+        state.missions.weekly.completed = [];
+        state.missions.weekly.rewarded = [];
+
+        const payload = {
+          quiltquest: { patches: 25 },
+          harborharmony: { beacons: 45 },
+          flockfold: { gates: 25 },
+          aquariumlogic: { boards: 5 },
+        };
+        const first = recordMissionProgress(payload, timestamp);
+        assert.equal(first.weeklyCompletedNow.length, 4);
+        assert.equal(first.weeklyRewardsNow.length, 4);
+        assert.equal(first.weeklyRewardsNow.reduce((sum, reward) => sum + reward.coins, 0), 80);
+        assert.equal(state.coins, 80);
+
+        const second = recordMissionProgress(payload, timestamp);
+        assert.deepEqual(second.weeklyCompletedNow, []);
+        assert.deepEqual(second.weeklyRewardsNow, []);
+        assert.equal(state.coins, 80);
+      } finally {
+        state.coins = originalCoins;
+        state.badges = originalBadges;
+      }
+    });
+
     await t.test('W50 scheduled challenges stay bounded and reward exactly once', () => {
       const timestamp = new Date('2026-12-08T12:00:00Z').getTime();
       const originalCoins = state.coins;

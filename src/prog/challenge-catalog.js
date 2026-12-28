@@ -18,6 +18,10 @@ export const DAILY_CHALLENGE_DEFS = Object.freeze([
 ]);
 
 export const WEEKLY_CHALLENGE_DEFS = Object.freeze([
+  define({ id: 'weekly-w53-quiltquest-patches-25', weekKey: '2026-12-28', gameSlug: 'quiltquest', metric: 'patches', name: 'Winter Stitcher', desc: 'Sew all 25 patches in Quilt Quest.', target: 25, rewardCoins: 20 }),
+  define({ id: 'weekly-w53-harborharmony-beacons-45', weekKey: '2026-12-28', gameSlug: 'harborharmony', metric: 'beacons', name: 'Cedar Chorus', desc: 'Answer all 45 beacons in Harbor Harmony.', target: 45, rewardCoins: 20 }),
+  define({ id: 'weekly-w53-flockfold-gates-25', weekKey: '2026-12-28', gameSlug: 'flockfold', metric: 'gates', name: 'Frostwing Formation', desc: 'Clear all 25 cloud gates in Flock Fold.', target: 25, rewardCoins: 20 }),
+  define({ id: 'weekly-w53-aquariumlogic-boards-5', weekKey: '2026-12-28', gameSlug: 'aquariumlogic', metric: 'boards', name: 'Winter Reef Keeper', desc: 'Balance all 5 boards in Aquarium Logic.', target: 5, rewardCoins: 20 }),
   define({ id: 'weekly-w52-postpath-maps-5', weekKey: '2026-12-21', gameSlug: 'postpath', metric: 'maps', name: 'Aurora Postie', desc: 'Deliver all 5 maps in Post Path.', target: 5, rewardCoins: 20 }),
   define({ id: 'weekly-w52-shadowbloom-blooms-40', weekKey: '2026-12-21', gameSlug: 'shadowbloom', metric: 'blooms', name: 'Orchid Eclipse', desc: 'Wake all 40 blooms in Shadow Bloom.', target: 40, rewardCoins: 20 }),
   define({ id: 'weekly-w52-sumshade-tiles-100', weekKey: '2026-12-21', gameSlug: 'sumshade', metric: 'tiles', name: 'Cobalt Tally', desc: 'Shade all 100 tiles in Sumshade.', target: 100, rewardCoins: 20 }),

@@ -266,6 +266,21 @@ test('2026-W52 weekly cosmetic inventory is unique and within the generated pric
   }
 });
 
+test('2026-W53 weekly cosmetic inventory is unique and within the generated price policy', () => {
+  const expected = new Map([
+    ['quiltquest-winter-weave', 46],
+    ['harborharmony-cedar-signal', 63],
+    ['flockfold-frostwing-flight', 80],
+  ]);
+  const sourceById = new Map(items.map((item) => [item.id, item]));
+  assert.equal(expected.size, 3);
+  for (const [id, price] of expected) {
+    assert.equal(sourceById.get(id)?.type, 'inventory', `Expected ${id} to be a shop inventory item.`);
+    assert.equal(Number(shopHtml.match(new RegExp(`id: "${id}"[\\s\\S]*?price: (\\d+)`))?.[1]), price);
+    assert.ok(price >= 20 && price <= 90, `Expected ${id} price to stay within the weekly policy.`);
+  }
+});
+
 test('every cosmetic item has a style handler in cosmetics logic', () => {
   const unsupported = items
     .filter((item) => item.type === 'cosmetic')
