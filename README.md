@@ -75,6 +75,7 @@ Start with [AGENTS.md](AGENTS.md) for repository commands and the [maintainer gu
 | [Party Mode](v2-server/README.md#party-mode-engineering-runbook) | Rooms, roles, reconnects, activity rotation, and recovery |
 | [Multiplayer deployment](v2-server/DEPLOY.md) | Separate services, single-instance coordination, and rollout checks |
 | [Release checklist](RELEASE_CHECKLIST.md) | Versioning and release validation |
+| [Static support and policy pages](docs/MAINTAINER_GUIDE.md#static-support-and-policy-pages) | App-store support/privacy URLs that live on the arcade domain without joining the game catalog |
 | [Public changelog](CHANGELOG.md) · [Technical changelog](TECHNICAL_CHANGELOG.md) | Player-facing changes and engineering history |
 
 **Privacy boundary:** browser aggregate outcome transmission stays disabled until a release-specific privacy review and explicit runtime enablement. The telemetry API accepts registered, bounded numeric metrics and stores daily summaries. See the [outcome contract details](docs/MAINTAINER_GUIDE.md#engagement-contracts-and-outcome-telemetry).

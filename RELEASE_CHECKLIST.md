@@ -27,6 +27,7 @@ For reruns and existing release-branch recovery, use the [weekly release runbook
 - Confirm policy references are current:
   - `privacy.html`
   - `school-privacy.html`
+  - `logic-puzzles/privacy.html` when the Logic Puzzles app or its store listing changed
 - Confirm whether tracking/ads dependencies were added or changed in this release.
 - Update `release/policy-signoff.json` with reviewer name, date, and approval status.
 - Run `npm run test:policy-gate`.
