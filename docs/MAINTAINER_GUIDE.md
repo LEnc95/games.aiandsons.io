@@ -14,6 +14,7 @@ Operational details below are checked against repository configuration. Run comm
 | Triage player feedback | [Feedback and Linear](#feedback-and-linear-workflow) |
 | Maintain releases | [Daily-game checklist](#daily-game-ship-checklist) · [Release train](#self-maintaining-release-train) |
 | Prepare weekly work | [Content packs](#weekly-content-pack-runbook) · [Release automation](#weekly-release-automation-runbook) |
+| Maintain public policy/support pages | [Static support and policy pages](#static-support-and-policy-pages) |
 
 For contribution workflow and review expectations, see [CONTRIBUTING.md](../CONTRIBUTING.md).
 
@@ -308,6 +309,53 @@ Optional env vars:
 - Sunday automation promotes `CHANGELOG.md` for players and parents, updates `TECHNICAL_CHANGELOG.md` for maintainers, and synchronizes package/runtime versions.
 - Production verification runs after Main QA and retries after 5 and 15 minutes before alerting. It does not automatically revert a failed deployment.
 - Aggregate gameplay telemetry stores only daily counters and bounded numeric summaries. Client transmission remains disabled until privacy approval is recorded and the runtime flag is enabled.
+
+### Static support and policy pages
+
+Intent: keep public support and policy URLs available for products that point
+store listings, beta programs, or customer emails at the arcade domain without
+making those pages part of the playable game catalog.
+
+Current standalone app-store pages:
+
+- `logic-puzzles/support.html` explains AI and Sons Logic Puzzles gameplay
+  support, offline play, local score storage, and the support email workflow.
+- `logic-puzzles/privacy.html` documents that the mobile logic-puzzle app has
+  no accounts, ads, analytics, tracking, or networked data sync; email support
+  and TestFlight feedback are the only named external flows.
+
+Serving model and constraints:
+
+- `scripts/build-vercel.mjs` copies `.html` files from non-development
+  directories into `dist`, so `/logic-puzzles/support.html` and
+  `/logic-puzzles/privacy.html` are deployed without route-specific rewrites.
+- These pages are intentionally not registered in `src/meta/games.js`,
+  `src/meta/content-contracts.js`, or weekly challenge catalogs because they
+  are not arcade games and should not appear in discovery, missions, OG card
+  generation, or game preflight expectations.
+- They are not listed in `scripts/generate-sitemap.mjs` today. Add a page to
+  `staticPages` only when it should be discoverable through public search, not
+  merely reachable from an app-store listing or support response.
+- Nested static pages use the default one-hour static cache from `vercel.json`.
+  If a policy correction must be visible immediately, add a focused header rule
+  or wait for cache expiry before treating production verification as complete.
+- Keep support copy free of secrets and personal data. Ask users to crop
+  screenshots before emailing support, and do not request account identifiers
+  for products that do not have accounts.
+
+Maintenance checklist:
+
+1. Confirm store listings, beta materials, and support macros point at the
+   exact page URLs with `.html` suffixes unless a rewrite is intentionally
+   added.
+2. Review privacy claims against the app implementation before changing copy;
+   especially check accounts, analytics, ads, tracking, network calls, crash
+   reporting, cloud sync, and third-party beta services.
+3. Cross-link each support page to its privacy page and vice versa.
+4. Run `node --test tests/vercel-output.test.mjs` after changing static output
+   rules, and `node scripts/build-vercel.mjs` when you need to inspect the
+   generated `dist` files locally.
+5. Include changed policy pages in the release policy review before tagging.
 
 ### Weekly content pack runbook
 

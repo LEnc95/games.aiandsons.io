@@ -8,6 +8,11 @@ const PACKAGE_PATH = path.join(process.cwd(), "package.json");
 
 const TRACKING_DEP_PATTERN = /(analytics|segment|mixpanel|amplitude|gtag|pixel|adsense|admob|doubleclick|telemetry)/i;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+const REQUIRED_CHECKLIST_REFERENCES = Object.freeze([
+  { reference: "privacy.html", description: "privacy.html" },
+  { reference: "school-privacy.html", description: "school-privacy.html" },
+  { reference: "logic-puzzles/privacy.html", description: "logic-puzzles/privacy.html" },
+]);
 const REQUIRED_RELEASE_NOTE_SECTIONS = Object.freeze([
   {
     id: "risk_register",
@@ -69,11 +74,10 @@ function main() {
     errors.push(`Missing release checklist: ${CHECKLIST_PATH}`);
   } else {
     const checklist = fs.readFileSync(CHECKLIST_PATH, "utf8");
-    if (!checklist.includes("privacy.html")) {
-      errors.push("Release checklist must reference privacy.html.");
-    }
-    if (!checklist.includes("school-privacy.html")) {
-      errors.push("Release checklist must reference school-privacy.html.");
+    for (const required of REQUIRED_CHECKLIST_REFERENCES) {
+      if (!checklist.includes(required.reference)) {
+        errors.push(`Release checklist must reference ${required.description}.`);
+      }
     }
   }
 
